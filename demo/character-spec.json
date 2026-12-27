@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "specs": {
+    "moco": {
+      "kind": "character",
+      "display_name": "모코 (Moco) — 파이프라인 데모 마스코트",
+      "description": "데모용 캐릭터 레퍼런스: 귤 모양 로봇 마스코트. 단색 초록 크로마키 배경이라 스프라이트 정규화 데모에도 쓴다.",
+      "reference_image": "references/mascot-reference.png",
+      "reference_sha256": "bb4bcf85d760cc607b200f69cf4f9ae43f4f280d8b665c44e0cb9fc414d6c4aa",
+      "prompt_tokens": [
+        "small tangerine-orange round robot mascot",
+        "one green leaf antenna on top of its head",
+        "large teal visor eyes",
+        "short stubby arms and legs",
+        "clean cel-shaded cartoon style with dark outlines"
+      ],
+      "forbidden": [
+        "text",
+        "watermark",
+        "signature",
+        "extra characters",
+        "blurry"
+      ],
+      "attach_reference": true,
+      "defaults": {
+        "use_reference": true
+      }
+    }
+  }
+}

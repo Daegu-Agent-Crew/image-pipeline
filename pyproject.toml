@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-pipeline"
+version = "0.1.0"
+description = "Daegu-Agent-Crew image production pipeline: SHA-256-pinned reference specs, batch generation via the images CLI, and Pillow post-processing (Korean captions, chroma key / sprite normalization, web optimization)"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+fonts = ["fonttools>=4"]
+
+[tool.setuptools]
+packages = ["pipeline"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

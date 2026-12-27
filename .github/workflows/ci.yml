@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: unittest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies and a Korean font
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pillow numpy fonttools
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-nanum
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -t . -v
+
+      - name: Demo receipt + CLI smoke
+        run: |
+          python3 -m pipeline.spec verify demo/character-spec.json
+          python3 -m pipeline.run_batch --verify-receipt demo/out/receipt.json --base-dir .
+          python3 -m pipeline.postprocess overlay --src demo/out/scene-01.png --dst /tmp/ci-caption.png \
+            --text "CI 캡션 검증" --position bottom --font-size 48
+          python3 -m pipeline.postprocess spritesheet --src demo/references/mascot-reference.png \
+            --dst /tmp/ci-sprite.png --cols 1 --rows 1 --cell 256x256 --key auto
+          python3 -m pipeline.postprocess optimize --src demo/out/scene-01.png --dst /tmp/ci-web.webp \
+            --max-dim 1280 --format webp
