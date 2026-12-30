@@ -33,7 +33,7 @@ python3 -m pipeline.run_batch --spec demo/character-spec.json --scenes demo/scen
 | `pipeline/run_batch.py` | `scenes.json` 배치 실행기 — `images` 호출 · 재시도 · 캐시 manifest · `receipt.json` (`--verify-receipt`) |
 | `pipeline/postprocess.py` | Pillow 후처리 — 한글 캡션 오버레이 · 크로마키 제거/스프라이트 정규화 · 웹 최적화 |
 | `character-spec.schema.json` | `character-spec.json` 의 JSON Schema (draft 2020-12) |
-| `demo/` | 실제 `images` 호출 2장으로 끝까지 돌린 데모 (레퍼런스 → 장면 → 후조판) |
+| `demo/` | 공식 캐릭터 시트 1장 + 실제 `images` 호출 1장으로 끝까지 돌린 데모 (레퍼런스 → 장면 → 후조판) |
 | `tests/` | 71개 `unittest` (해시 불일치 차단 · 캐시 스킵 · 백오프 재시도 · 오버레이 · 크로마키 · 최적화) |
 
 ---
@@ -44,19 +44,22 @@ python3 -m pipeline.run_batch --spec demo/character-spec.json --scenes demo/scen
 {
   "schema_version": 1,
   "specs": {
-    "moco": {
+    "teumsae": {
       "kind": "character",
-      "display_name": "모코 (Moco) — 파이프라인 데모 마스코트",
-      "reference_image": "references/mascot-reference.png",
-      "reference_sha256": "bb4bcf85d760cc607b200f69cf4f9ae43f4f280d8b665c44e0cb9fc414d6c4aa",
+      "display_name": "틈새 탐사대 (Teumsae Expedition Team) — 파이프라인 데모 캐릭터",
+      "reference_image": "references/teumsae-v1.png",
+      "reference_sha256": "2a01cea4ae86000c689c529e882bb704fc5a430a9f1d676a0e008b5ea2c94950",
       "prompt_tokens": [
-        "small tangerine-orange round robot mascot",
-        "one green leaf antenna on top of its head",
-        "large teal visor eyes",
-        "short stubby arms and legs",
-        "clean cel-shaded cartoon style with dark outlines"
+        "Teumsae Expedition Team: three small original storybook creatures drawn in matte gouache with thin brown outlines",
+        "Doumong: the largest and stoutest, an oatmeal-furred burrowing mammal with low small round ears, a wide brown snout, three tufts of hair, broad shovel-shaped brown paws, short legs and a short rusty-red explorer jacket with a notebook in its pocket",
+        "Liru: slim and smaller than Doumong, a slate-blue glider with a cream face and chest, short leaf-shaped ears tilted outward, a long flat paddle tail with two cream bands and a mustard tool belt",
+        "Copin: the tiniest, a terracotta lantern-beetle creature (not a robot) with cream window patches on its round shell glowing soft amber, two short antennae tipped with cream cubes, small arms and four small walking legs, thin wings when flying",
+        "calm muted oatmeal, slate-blue and terracotta palette, warm soft lighting, bright ivory paper background"
       ],
-      "forbidden": ["text", "watermark", "signature", "extra characters", "blurry"],
+      "forbidden": [
+        "text", "lettering", "watermark", "signature", "speech bubbles", "additional characters",
+        "neon colors", "dark vignette", "harsh saturation", "photorealism"
+      ],
       "attach_reference": true
     }
   }
@@ -75,7 +78,7 @@ python3 -m pipeline.run_batch --spec demo/character-spec.json --scenes demo/scen
 
 ```bash
 python3 -m pipeline.spec pin path/to/reference.png          # {"ok": true, "sha256": "..."} → reference_sha256 에 붙여넣기
-python3 -m pipeline.spec verify demo/character-spec.json    # 전체 검증 (특정 id 만: --spec-id moco)
+python3 -m pipeline.spec verify demo/character-spec.json    # 전체 검증 (특정 id 만: --spec-id teumsae)
 ```
 
 `verify` 는 통과 시 `0`, 해시 불일치·파일 없음 시 `1`, 명세 구조 오류 시 `2` 로 끝납니다.
@@ -85,14 +88,14 @@ python3 -m pipeline.spec verify demo/character-spec.json    # 전체 검증 (특
 ```json
 {
   "schema_version": 1,
-  "spec_id": "moco",
+  "spec_id": "teumsae",
   "defaults": {"use_reference": true},
   "scenes": [
     {
-      "id": "scene-01-harbor",
-      "prompt": "The mascot from the reference image stands on a wooden harbor dock at dawn holding a paper map ...",
+      "id": "scene-01-base",
+      "prompt": "A single storybook illustration (one full scene, not a character sheet, no title or name labels): the three Teumsae expedition friends spend the morning in their base, where a glass greenhouse, a warm library and a gear-filled mechanical workshop meet ...",
       "out": "scene-01.png",
-      "metadata": {"caption": "레퍼런스 고정 · 배치 생성 · 한글 후조판"}
+      "metadata": {"caption": "틈새 탐사대의 아침 공방\n레퍼런스 고정 · 배치 생성 · 한글 후조판"}
     }
   ]
 }
@@ -127,17 +130,17 @@ python3 -m pipeline.run_batch --spec demo/character-spec.json --scenes demo/scen
 {
   "schema_version": "1.0",
   "tool": {"name": "image-pipeline", "version": "0.1.0"},
-  "spec": {"file": "demo/character-spec.json", "spec_id": "moco",
-           "reference_image": "references/mascot-reference.png",
-           "reference_sha256": "bb4bcf85d760cc607b200f69cf4f9ae43f4f280d8b665c44e0cb9fc414d6c4aa",
-           "fingerprint": "6e4da54d32c862a5030e704bcecc6a1543c99d0bb8b8234366e01b5528b9a193"},
+  "spec": {"file": "demo/character-spec.json", "spec_id": "teumsae",
+           "reference_image": "references/teumsae-v1.png",
+           "reference_sha256": "2a01cea4ae86000c689c529e882bb704fc5a430a9f1d676a0e008b5ea2c94950",
+           "fingerprint": "af53f20bff83da52345677ae8e7b531b17c444a853aefc1d9d8b7d21e12701da"},
   "summary": {"total": 1, "generated": 1, "cached": 0, "failed": 0, "planned": 0},
   "scenes": [{
-    "id": "scene-01-harbor", "status": "generated",
-    "input_hash": "2d71a26474b2b088d30636c03f18bb327a44cc08d9896a7a2bbb764193bbaa83",
+    "id": "scene-01-base", "status": "generated",
+    "input_hash": "320986240c51eef29b32c171d417b8e836c2d6ad94e7a99c422863100c247338",
     "out": "scene-01.png",
-    "out_sha256": "2c773a10dd1e10434ec1527963370ab911906306ba15ee6031b711a7bf039cc6",
-    "out_bytes": 1462816, "attempts": 1, "duration_s": 10.978, "error": null
+    "out_sha256": "dc2362e5fa189095e823c3e299b8dde9b202052f2812df840154ed0359b11eaf",
+    "out_bytes": 1991202, "attempts": 1, "duration_s": 13.711, "error": null
   }]
 }
 ```
@@ -147,15 +150,15 @@ python3 -m pipeline.run_batch --spec demo/character-spec.json --scenes demo/scen
 ```bash
 # 한글 캡션 오버레이 (박스·줄바꿈·테두리, 자동 축소)
 python3 -m pipeline.postprocess overlay --src demo/out/scene-01.png --dst demo/post/scene-01-caption.png \
-    --text "모코의 항구 아침
+    --text "틈새 탐사대의 아침 공방
 레퍼런스 고정 · 한글 후조판" --position bottom --font-size 50 --box-color "#0B1B33CC" --box-padding 28
 
 # 크로마키 제거 (단독)
 python3 -m pipeline.postprocess chroma --src in.png --dst out.png --key auto --tolerance 45 --softness 18
 
 # 스프라이트 시트 정규화: 크로마키 제거 → 프레임별 크롭 → 셀 정규화 → 바닥 앵커 → alpha 비율 QA
-python3 -m pipeline.postprocess spritesheet --src demo/references/mascot-reference.png \
-    --dst demo/post/mascot-sprite-256.png --cols 1 --rows 1 --cell 256x256 --key auto
+python3 -m pipeline.postprocess spritesheet --src demo/references/teumsae-v1.png \
+    --dst demo/post/teumsae-sprite-256.png --cols 1 --rows 1 --cell 256x256 --key auto
 
 # 웹 배포 최적화: 리사이즈 + WebP/JPEG(+ max-bytes 맞춤 품질 조정)
 python3 -m pipeline.postprocess optimize --src demo/post/scene-01-caption.png \
@@ -178,16 +181,16 @@ sheet["image"].save("sheet-norm.png"); print(sheet["ok"], sheet["warnings"])
 info = optimize_for_web("out.png", "out.webp", max_dimension=1600, format="webp", max_bytes=200_000)
 ```
 
-## 데모 실측 (실제 `images` 호출 2장)
+## 데모 실측 (공식 캐릭터 시트 1장 + 실제 `images` 호출 1장)
 
 | 단계 | 명령 | 결과 |
 |---|---|---|
-| ① 레퍼런스 | `images --prompt "...chroma-key background..." --out demo/references/mascot-reference.png` | `demo/references/mascot-reference.png` 864×1152 (825 KB) · SHA-256 `bb4bcf85…` |
-| ② 장면 배치 | `pipeline.run_batch` (레퍼런스 `--edit` 첨부) | `demo/out/scene-01.png` 864×1152 (1.46 MB) · SHA-256 `2c773a10…` · 1회 시도 10.98 s · `demo/out/receipt.json` |
+| ① 레퍼런스 | ai-agent-news 공식 캐릭터 시트 `teumsae-v1.png`(두몽·리루·코핀)를 `demo/references/`에 그대로 복사 | `demo/references/teumsae-v1.png` 1536×1024 (2.70 MB) · SHA-256 `2a01cea4…` |
+| ② 장면 배치 | `pipeline.run_batch` (레퍼런스 `--edit` 첨부) | `demo/out/scene-01.png` 1344×756 (1.99 MB) · SHA-256 `dc2362e5…` · 1회 시도 13.71 s · `demo/out/receipt.json` |
 | ③ 캐시 확인 | 같은 입력으로 재실행(복사본에서) | `cached` 1건 · `images` 호출 0회 |
-| ④ 한글 후조판 | `pipeline.postprocess overlay` | `demo/post/scene-01-caption.png` (1.53 MB) |
-| ⑤ 스프라이트 | `pipeline.postprocess spritesheet --cell 256x256` | `demo/post/mascot-sprite-256.png` 256×256 RGBA · `alpha_ratio` 0.547 · `ok: true` |
-| ⑥ 웹 최적화 | `pipeline.postprocess optimize` | `demo/post/scene-01-caption.webp` 105 KB(원본의 6.9%) · `.jpg` 170 KB · `mascot-sprite-256.webp` 18 KB |
+| ④ 한글 후조판 | `pipeline.postprocess overlay` | `demo/post/scene-01-caption.png` (2.15 MB) |
+| ⑤ 스프라이트 | `pipeline.postprocess spritesheet --cell 256x256` | `demo/post/teumsae-sprite-256.png` (시트 전체 1×1 셀) 256×256 RGBA · `alpha_ratio` 0.661 · `ok: true` |
+| ⑥ 웹 최적화 | `pipeline.postprocess optimize` | `demo/post/scene-01-caption.webp` 215 KB(원본의 10.0%) · `.jpg` 262 KB · `teumsae-sprite-256.webp` 30 KB |
 
 `python3 -m pipeline.run_batch --verify-receipt demo/out/receipt.json --base-dir .` → `{"ok": true, "checked": 1, "failures": []}`.
 
@@ -218,7 +221,7 @@ checks:
     items:
       - path: demo/out/scene-01.png
         min_bytes: 100000
-        sha256: 2c773a10dd1e10434ec1527963370ab911906306ba15ee6031b711a7bf039cc6
+        sha256: dc2362e5fa189095e823c3e299b8dde9b202052f2812df840154ed0359b11eaf
       - path: demo/post/scene-01-caption.webp
         min_bytes: 20000
 ```

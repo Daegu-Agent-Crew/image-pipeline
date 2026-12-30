@@ -1,25 +1,30 @@
 {
   "schema_version": 1,
   "specs": {
-    "moco": {
+    "teumsae": {
       "kind": "character",
-      "display_name": "모코 (Moco) — 파이프라인 데모 마스코트",
-      "description": "데모용 캐릭터 레퍼런스: 귤 모양 로봇 마스코트. 단색 초록 크로마키 배경이라 스프라이트 정규화 데모에도 쓴다.",
-      "reference_image": "references/mascot-reference.png",
-      "reference_sha256": "bb4bcf85d760cc607b200f69cf4f9ae43f4f280d8b665c44e0cb9fc414d6c4aa",
+      "display_name": "틈새 탐사대 (Teumsae Expedition Team) — 파이프라인 데모 캐릭터",
+      "description": "데모용 캐릭터 레퍼런스: ai-agent-news 공식 캐릭터 시트 teumsae-v1.png (두몽·리루·코핀). 밝은 아이보리 바탕, 얇은 갈색 선, 귀리색/청회색/테라코타 팔레트.",
+      "reference_image": "references/teumsae-v1.png",
+      "reference_sha256": "2a01cea4ae86000c689c529e882bb704fc5a430a9f1d676a0e008b5ea2c94950",
       "prompt_tokens": [
-        "small tangerine-orange round robot mascot",
-        "one green leaf antenna on top of its head",
-        "large teal visor eyes",
-        "short stubby arms and legs",
-        "clean cel-shaded cartoon style with dark outlines"
+        "Teumsae Expedition Team: three small original storybook creatures drawn in matte gouache with thin brown outlines",
+        "Doumong: the largest and stoutest, an oatmeal-furred burrowing mammal with low small round ears, a wide brown snout, three tufts of hair, broad shovel-shaped brown paws, short legs and a short rusty-red explorer jacket with a notebook in its pocket",
+        "Liru: slim and smaller than Doumong, a slate-blue glider with a cream face and chest, short leaf-shaped ears tilted outward, a long flat paddle tail with two cream bands and a mustard tool belt",
+        "Copin: the tiniest, a terracotta lantern-beetle creature (not a robot) with cream window patches on its round shell glowing soft amber, two short antennae tipped with cream cubes, small arms and four small walking legs, thin wings when flying",
+        "calm muted oatmeal, slate-blue and terracotta palette, warm soft lighting, bright ivory paper background"
       ],
       "forbidden": [
         "text",
+        "lettering",
         "watermark",
         "signature",
-        "extra characters",
-        "blurry"
+        "speech bubbles",
+        "additional characters",
+        "neon colors",
+        "dark vignette",
+        "harsh saturation",
+        "photorealism"
       ],
       "attach_reference": true,
       "defaults": {

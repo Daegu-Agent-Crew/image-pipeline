@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "entries": {
-    "2d71a26474b2b088d30636c03f18bb327a44cc08d9896a7a2bbb764193bbaa83": {
-      "scene_id": "scene-01-harbor",
+    "320986240c51eef29b32c171d417b8e836c2d6ad94e7a99c422863100c247338": {
+      "scene_id": "scene-01-base",
       "out": "scene-01.png",
-      "out_sha256": "2c773a10dd1e10434ec1527963370ab911906306ba15ee6031b711a7bf039cc6",
-      "out_bytes": 1462816,
-      "created_at": "2026-12-27T16:53:27Z",
-      "duration_s": 10.978,
-      "spec_id": "moco",
-      "spec_fingerprint": "6e4da54d32c862a5030e704bcecc6a1543c99d0bb8b8234366e01b5528b9a193",
-      "prompt": "The mascot from the reference image stands on a wooden harbor dock at dawn holding a paper map, fishing boats and a small lighthouse behind it, warm sunrise light, painterly storybook illustration, full scene background, keep the bottom quarter calm and uncluttered so a caption can sit there. Character lock (always keep these exact traits): small tangerine-orange round robot mascot; one green leaf antenna on top of its head; large teal visor eyes; short stubby arms and legs; clean cel-shaded cartoon style with dark outlines. The attached reference image defines this exact character; reproduce its design, proportions, colors and style faithfully and do not redesign it. Never include: text, watermark, signature, extra characters, blurry."
+      "out_sha256": "dc2362e5fa189095e823c3e299b8dde9b202052f2812df840154ed0359b11eaf",
+      "out_bytes": 1991202,
+      "created_at": "2026-12-30T22:26:43Z",
+      "duration_s": 13.711,
+      "spec_id": "teumsae",
+      "spec_fingerprint": "af53f20bff83da52345677ae8e7b531b17c444a853aefc1d9d8b7d21e12701da",
+      "prompt": "A single storybook illustration (one full scene, not a character sheet, no title or name labels): the three Teumsae expedition friends spend the morning in their base, where a glass greenhouse, a warm library and a gear-filled mechanical workshop meet. Doumong sits at a wooden workbench carefully holding open a large encyclopedia of plants and gears on its lap; Liru hangs by its long paddle tail from a brass pipe and tightens a small gear on a hand-cranked fan with a wrench; tiny Copin flies into a narrow gap between bookshelves, its amber lantern glow lighting a small seed label pinned to the wood. Morning sunlight streams through the greenhouse glass, flowering vines, potted plants, shelves of books, hand-cranked machines and copper pipes fill the background, painterly matte gouache storybook illustration with thin brown linework. Keep the bottom quarter calm and uncluttered so a caption can sit there. Character lock (always keep these exact traits): Teumsae Expedition Team: three small original storybook creatures drawn in matte gouache with thin brown outlines; Doumong: the largest and stoutest, an oatmeal-furred burrowing mammal with low small round ears, a wide brown snout, three tufts of hair, broad shovel-shaped brown paws, short legs and a short rusty-red explorer jacket with a notebook in its pocket; Liru: slim and smaller than Doumong, a slate-blue glider with a cream face and chest, short leaf-shaped ears tilted outward, a long flat paddle tail with two cream bands and a mustard tool belt; Copin: the tiniest, a terracotta lantern-beetle creature (not a robot) with cream window patches on its round shell glowing soft amber, two short antennae tipped with cream cubes, small arms and four small walking legs, thin wings when flying; calm muted oatmeal, slate-blue and terracotta palette, warm soft lighting, bright ivory paper background. The attached reference image defines this exact character; reproduce its design, proportions, colors and style faithfully and do not redesign it. Never include: text, lettering, watermark, signature, speech bubbles, additional characters, neon colors, dark vignette, harsh saturation, photorealism."
     }
   }
 }

@@ -40,7 +40,7 @@ jobs:
           python3 -m pipeline.run_batch --verify-receipt demo/out/receipt.json --base-dir .
           python3 -m pipeline.postprocess overlay --src demo/out/scene-01.png --dst /tmp/ci-caption.png \
             --text "CI 캡션 검증" --position bottom --font-size 48
-          python3 -m pipeline.postprocess spritesheet --src demo/references/mascot-reference.png \
+          python3 -m pipeline.postprocess spritesheet --src demo/references/teumsae-v1.png \
             --dst /tmp/ci-sprite.png --cols 1 --rows 1 --cell 256x256 --key auto
           python3 -m pipeline.postprocess optimize --src demo/out/scene-01.png --dst /tmp/ci-web.webp \
             --max-dim 1280 --format webp

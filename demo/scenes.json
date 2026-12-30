@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "spec_id": "moco",
+  "spec_id": "teumsae",
   "defaults": {
     "use_reference": true
   },
   "scenes": [
     {
-      "id": "scene-01-harbor",
-      "prompt": "The mascot from the reference image stands on a wooden harbor dock at dawn holding a paper map, fishing boats and a small lighthouse behind it, warm sunrise light, painterly storybook illustration, full scene background, keep the bottom quarter calm and uncluttered so a caption can sit there.",
+      "id": "scene-01-base",
+      "prompt": "A single storybook illustration (one full scene, not a character sheet, no title or name labels): the three Teumsae expedition friends spend the morning in their base, where a glass greenhouse, a warm library and a gear-filled mechanical workshop meet. Doumong sits at a wooden workbench carefully holding open a large encyclopedia of plants and gears on its lap; Liru hangs by its long paddle tail from a brass pipe and tightens a small gear on a hand-cranked fan with a wrench; tiny Copin flies into a narrow gap between bookshelves, its amber lantern glow lighting a small seed label pinned to the wood. Morning sunlight streams through the greenhouse glass, flowering vines, potted plants, shelves of books, hand-cranked machines and copper pipes fill the background, painterly matte gouache storybook illustration with thin brown linework. Keep the bottom quarter calm and uncluttered so a caption can sit there.",
       "out": "scene-01.png",
       "metadata": {
-        "caption": "레퍼런스 고정 · 배치 생성 · 한글 후조판",
+        "caption": "틈새 탐사대의 아침 공방\n레퍼런스 고정 · 배치 생성 · 한글 후조판",
         "purpose": "pipeline demo"
       }
     }
