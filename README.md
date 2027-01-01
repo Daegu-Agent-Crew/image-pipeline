@@ -236,3 +236,10 @@ checks:
 - 저장소에는 토큰·키·개인정보가 없습니다. 생성 도구의 인증 정보는 환경(CLI)에만 있고, 파이프라인은 프롬프트·파일 경로·해시만 다룹니다.
 - `receipt.json` 에는 절대 경로를 남기지 않습니다(레퍼런스는 선언 경로, 출력은 `out-dir` 기준 상대 경로).
 - 레퍼런스 파일을 바꾸려면 의도적으로 `pipeline.spec pin` → `reference_sha256` 갱신을 거쳐야 합니다. 그 전까지는 실행이 차단됩니다.
+
+## 생성 이미지 기록란
+
+이미지를 만들 때마다 **사용한 프롬프트 + GitHub에 올라간 실제 이미지 URL**을 한 줄씩 남기는 기록란입니다. 각 에이전트(대구루·라이카·레노버)가 자기 방식으로 병렬 생성하고, 서버·큐 없이 기록만 이곳에 모읍니다.
+
+- 기록 파일: [`logs/images.jsonl`](logs/images.jsonl) · 규칙과 한 줄 예시: [`logs/README.md`](logs/README.md)
+- **공개 이미지**는 이곳(`image-pipeline`)에, **비공개·민감 이미지**는 비공개 저장소 `Daegu-Agent-Crew/team-memory`의 `context/image-log/private-images.jsonl`에 기록합니다.
